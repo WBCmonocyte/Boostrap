@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(Bootstrap)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div id="fb-root"></div>
+  <!-- Top navigation (merged) -->
+  <header class="mb-topbar mb-nav border-bottom border-dark-subtle">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+      <div class="container-xxl">
+        <a href="#" class="navbar-brand mb-0 text-white d-lg-none">Vietnam Travel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mbNav" aria-controls="mbNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mbNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới Thiệu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#chon-xe">Dịch Vụ</a></li>
+            <li class="nav-item dropdown mb-brands">
+              <a class="nav-link" href="#" id="mbBrandsLink" role="button" aria-haspopup="true" aria-expanded="false">Thương Hiệu</a>
+              <ul class="dropdown-menu mb-brands-menu" aria-labelledby="mbBrandsLink">
+                <li><span class="dropdown-item-text text-secondary">Đang tải...</span></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#lien-he">Liên Hệ</a></li>
+          </ul>
+
+          <a href="#" class="mb-brand text-decoration-none d-none d-lg-inline-flex align-items-center gap-2 mx-lg-3">
+            <span class="mb-brand-text">Vietnam Travel</span>
+          </a>
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown mb-search">
+              <a class="nav-link" href="#" id="mbSearchLink" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">Tìm Kiếm</a>
+              <div class="dropdown-menu dropdown-menu-end mb-search-menu p-3" aria-labelledby="mbSearchLink">
+                <form id="mbSearchForm" class="mb-search-form">
+                  <div class="mb-2">
+                    <label for="mbSearchName" class="form-label mb-1">Nhập tên</label>
+                    <input id="mbSearchName" type="text" class="form-control" placeholder="Ví dụ: GLS, Camry..." autocomplete="off">
+                  </div>
+
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-6">
+                      <label for="mbSearchType" class="form-label mb-1">Chọn mẫu xe</label>
+                      <select id="mbSearchType" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Bus">Bus</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="mbSearchSeats" class="form-label mb-1">Chọn số ghế ngồi</label>
+                      <select id="mbSearchSeats" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="5+2">5+2</option>
+                        <option value="7">7</option>
+                        <option value="16">16</option>
+                        <option value="29">29</option>
+                        <option value="35">35</option>
+                        <option value="45">45</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div id="mbSearchMsg" class="mt-2 small"></div>
+
+                  <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-light btn-sm" id="mbSearchClear">Xóa</button>
+                    <button type="submit" class="btn btn-dark btn-sm">Tìm</button>
+                  </div>
+                </form>
+              </div>
+            </li>
+            <li class="nav-item dropdown mb-favs">
+              <a class="nav-link" href="#" id="mbFavsLink" role="button" aria-haspopup="true" aria-expanded="false">Yêu Thích</a>
+              <ul class="dropdown-menu dropdown-menu-end mb-favs-menu" aria-labelledby="mbFavsLink">
+                <li><span class="dropdown-item-text text-secondary">Chưa có xe yêu thích</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="mb-hero" id="gioi-thieu">
+    <div class="container-xxl mb-hero__slogan-wrap">
+      <p class="mb-hero__slogan">
+        <span class="mb-hero__slogan-line">Đơn giản, an toàn, giá cả hợp lý rất hân hạnh được đồng hành cùng bạn</span>
+        <span class="mb-hero__slogan-line">trên những cung đường khám phá Việt Nam.</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- Guide page (before Discover) -->
+  <section class="container-xxl py-5 mb-guide" id="huong-dan-thue-xe" aria-label="Hướng dẫn thuê xe">
+    <div class="text-center mb-4">
+      <h2 class="mb-section-title mb-2">Hướng dẫn Thuê xe</h2>
+      <div class="text-secondary">Chỉ với 3 bước đơn giản để bắt đầu hành trình</div>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+      <div class="col-12 col-md-4">
+        <a class="mb-guide-card mb-guide--step1" href="#discoverTabs" aria-label="Bước 1: Chọn xe">
+          <div class="mb-guide-card__overlay">
+            <div class="mb-guide-card__title">Chọn xe</div>
+            <div class="mb-guide-card__sub">Tìm xe theo loại, số ghế, thương hiệu</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-4">
+        <a class="mb-guide-card mb-guide--step2" href="#dang-ky-thue-xe" aria-label="Bước 2: Đăng ký thuê">
+          <div class="mb-guide-card__overlay">
+            <div class="mb-guide-card__title">Đăng ký thuê</div>
+            <div class="mb-guide-card__sub">Điền thông tin, chọn ngày thuê và số ngày</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-4">
+        <a class="mb-guide-card mb-guide--step3" href="#lien-he" aria-label="Bước 3: Nhận xe">
+          <div class="mb-guide-card__overlay">
+            <div class="mb-guide-card__title">Nhận xe</div>
+            <div class="mb-guide-card__sub">Xác nhận lịch, nhận xe tại điểm hẹn</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Suggested places page -->
+  <section class="mb-places py-5" id="dia-diem-goi-y" aria-label="Các địa điểm gợi ý">
+    <div class="container-xxl">
+      <div class="text-center mb-4">
+        <h2 class="mb-section-title mb-2">Các địa điểm gợi ý</h2>
+        <div class="text-secondary">Khám phá những địa điểm hấp dẫn cùng dịch vụ thuê xe</div>
+      </div>
+
+      <div id="mbPlacesCarousel" class="carousel slide mb-places-carousel" data-bs-ride="false" data-bs-touch="true">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="mb-places-track">
+              <a class="mb-places-card mb-places--a" href="#" aria-label="Địa điểm 1"></a>
+              <a class="mb-places-card mb-places--b" href="#" aria-label="Địa điểm 2"></a>
+              <a class="mb-places-card mb-places--c" href="#" aria-label="Địa điểm 3"></a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="mb-places-track">
+              <a class="mb-places-card mb-places--d" href="#" aria-label="Địa điểm 4"></a>
+              <a class="mb-places-card mb-places--e" href="#" aria-label="Địa điểm 5"></a>
+              <a class="mb-places-card mb-places--f" href="#" aria-label="Địa điểm 6"></a>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev mb-places-control" type="button" data-bs-target="#mbPlacesCarousel" data-bs-slide="prev" aria-label="Trước">
+          <span class="mb-places-dot" aria-hidden="true">
+            <span class="mb-places-arrow mb-places-arrow--left" aria-hidden="true"></span>
+          </span>
+        </button>
+        <button class="carousel-control-next mb-places-control" type="button" data-bs-target="#mbPlacesCarousel" data-bs-slide="next" aria-label="Sau">
+          <span class="mb-places-dot" aria-hidden="true">
+            <span class="mb-places-arrow mb-places-arrow--right" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discover -->
+  <section class="container-xxl py-5" id="chon-xe">
+    <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-3">
+      <h2 class="mb-section-title mb-0">Chọn xe bạn muốn thuê</h2>
+
+      <ul class="nav nav-tabs mb-tabs" id="discoverTabs" role="tablist" aria-label="Tabs tìm hiểu thêm">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-mercedes" data-bs-toggle="tab" data-bs-target="#pane-mercedes" type="button" role="tab" aria-controls="pane-mercedes" aria-selected="true">
+            Xe SUV
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-amg" data-bs-toggle="tab" data-bs-target="#pane-amg" type="button" role="tab" aria-controls="pane-amg" aria-selected="false">
+            Xe Sedan
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-maybach" data-bs-toggle="tab" data-bs-target="#pane-maybach" type="button" role="tab" aria-controls="pane-maybach" aria-selected="false">
+            Xe Bus
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tab-content mb-tab-content">
+      <div class="tab-pane active" id="pane-mercedes" role="tabpanel" aria-labelledby="tab-mercedes" tabindex="0">
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-lg-7">
+            <article class="card mb-card mb-card--wide border-0 overflow-hidden">
+              <div class="mb-card__bg mb-bg--promo" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Mercedes-Benz GLS</h3>
+                <div class="mb-card__price">Giá thuê: 3.500.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--gls" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Lexus RX 350</h3>
+                <div class="mb-card__price">Giá thuê: 3.500.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-md-4">
+            <article class="card mb-card mb-card--small border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sport" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body">
+                <div class="mb-card__badge">7 Chỗ</div>
+                <h3 class="card-title mb-2">Toyota Land Cruiser</h3>
+                <div class="mb-card__price">Giá thuê: 3.000.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card mb-card mb-card--small border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Volkswagen Tiguan</h3>
+                <div class="mb-card__price">Giá thuê: 1.500.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card mb-card mb-card--small border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--coupe" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body">
+                <div class="mb-card__badge">5 + 2 Chỗ</div>
+                <h3 class="card-title mb-2">Hyundai Santa Fe</h3>
+                <div class="mb-card__price">Giá thuê: 1.000.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-amg" role="tabpanel" aria-labelledby="tab-amg" tabindex="0">
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-a" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">4 Chỗ</div>
+                <h3 class="card-title mb-2">Mercedes-Benz S-Class</h3>
+                <div class="mb-card__price">Giá thuê: 3.500.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-b" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">4 Chỗ</div>
+                <h3 class="card-title mb-2">Audi A8</h3>
+                <div class="mb-card__price">Giá thuê: 3.200.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3 w-100">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-c" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">4 Chỗ</div>
+                <h3 class="card-title mb-2">BMW 5 Series</h3>
+                <div class="mb-card__price">Giá thuê: 3.000.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-d" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Lexus ES250</h3>
+                <div class="mb-card__price">Giá thuê: 2.500.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-e" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Toyota Camry</h3>
+                <div class="mb-card__price">Giá thuê: 1.200.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3 w-100">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card mb-card border-0 overflow-hidden h-100">
+              <div class="mb-card__bg mb-bg--sedan-f" aria-hidden="true"></div>
+              <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+              <div class="card-body mb-card__body mb-card__body--sedan">
+                <div class="mb-card__badge">5 Chỗ</div>
+                <h3 class="card-title mb-2">Hyundai Accent</h3>
+                <div class="mb-card__price">Giá thuê: 900.000đ/ngày</div>
+                <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-maybach" role="tabpanel" aria-labelledby="tab-maybach" tabindex="0">
+        <div class="mb-bus-grid">
+          <div class="row g-4 mb-4">
+            <div class="col-12 col-lg-7">
+              <article class="card mb-card mb-card--wide mb-bus-card border-0 overflow-hidden h-100">
+                <div class="mb-card__bg mb-bg--bus-a" aria-hidden="true"></div>
+                <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                  <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+                <div class="card-body mb-card__body mb-card__body--bus">
+                  <div class="mb-card__badge mb-card__badge--bus">45 Chỗ</div>
+                  <h3 class="card-title mb-2">KIA Granbird</h3>
+                  <div class="mb-card__price">Giá thuê: 4.500.000đ/ngày</div>
+                  <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-lg-5">
+              <article class="card mb-card mb-card--small mb-bus-card border-0 overflow-hidden h-100">
+                <div class="mb-card__bg mb-bg--bus-b" aria-hidden="true"></div>
+                <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                  <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+                <div class="card-body mb-card__body mb-card__body--bus">
+                  <div class="mb-card__badge mb-card__badge--bus">29 Chỗ</div>
+                  <h3 class="card-title mb-2">Hyundai County</h3>
+                  <div class="mb-card__price">Giá thuê: 3.500.000đ/ngày</div>
+                  <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 col-lg-5">
+              <article class="card mb-card mb-card--small mb-bus-card border-0 overflow-hidden h-100">
+                <div class="mb-card__bg mb-bg--bus-c" aria-hidden="true"></div>
+                <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                  <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+                <div class="card-body mb-card__body mb-card__body--bus">
+                  <div class="mb-card__badge mb-card__badge--bus">16 Chỗ</div>
+                  <h3 class="card-title mb-2">Ford Transit</h3>
+                  <div class="mb-card__price">Giá thuê: 2.200.000đ/ngày</div>
+                  <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <article class="card mb-card mb-card--wide mb-bus-card border-0 overflow-hidden h-100">
+                <div class="mb-card__bg mb-bg--bus-d" aria-hidden="true"></div>
+                <button type="button" class="mb-fav-btn" aria-label="Yêu thích" aria-pressed="false">
+                  <svg class="mb-fav-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.22 2.52C11.09 5.01 12.76 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+                <div class="card-body mb-card__body mb-card__body--bus">
+                  <div class="mb-card__badge mb-card__badge--bus">35 Chỗ</div>
+                  <h3 class="card-title mb-2">Thaco EverGreen</h3>
+                  <div class="mb-card__price">Giá thuê: 3.700.000đ/ngày</div>
+                  <a href="#" class="btn btn-outline-light btn-sm px-3">Đăng ký thuê xe</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rent registration page (after Discover) -->
+  <section class="container-xxl py-5 mb-rent-page" id="dang-ky-thue-xe" aria-label="Đăng ký thuê xe">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8">
+        <div class="text-center mb-4">
+          <h2 class="mb-section-title mb-2">Đăng ký thuê xe</h2>
+          <div class="text-secondary">Điền thông tin bên dưới, chúng tôi sẽ liên hệ xác nhận sớm nhất</div>
+        </div>
+
+        <div class="mb-rent-panel">
+          <form id="mbRentPageForm" class="row g-3">
+            <div class="col-12">
+              <label for="mbRentPageCar" class="form-label mb-1">Tên xe</label>
+              <select id="mbRentPageCar" class="form-select" required>
+                <option value="">Chọn xe...</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="mbRentPageName" class="form-label mb-1">Họ tên</label>
+              <input id="mbRentPageName" type="text" class="form-control" required>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="mbRentPagePhone" class="form-label mb-1">Số điện thoại</label>
+              <input id="mbRentPagePhone" type="text" class="form-control" placeholder="Ví dụ: 09xxxxxxxx" required>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="mbRentPageDate" class="form-label mb-1">Ngày thuê</label>
+              <input id="mbRentPageDate" type="date" class="form-control" required>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="mbRentPageReturn" class="form-label mb-1">Ngày trả xe</label>
+              <input id="mbRentPageReturn" type="date" class="form-control" required>
+            </div>
+
+            <div class="col-12">
+              <div class="mb-rent-summary">
+                <div class="mb-rent-summary__row">
+                  <span class="text-secondary">Giá thuê/ngày</span>
+                  <strong id="mbRentDaily">—</strong>
+                </div>
+                <div class="mb-rent-summary__row">
+                  <span class="text-secondary">Số ngày</span>
+                  <strong id="mbRentDays">—</strong>
+                </div>
+                <div class="mb-rent-summary__row mb-rent-summary__total">
+                  <span class="text-secondary">Tổng tiền</span>
+                  <strong id="mbRentTotal">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="mbRentPickup" class="form-label mb-1">Địa điểm nhận xe</label>
+              <input id="mbRentPickup" type="text" class="form-control" placeholder="Ví dụ: Sân bay Nội Bài, Hà Nội" required>
+              <div class="form-text">Nhập địa điểm hoặc tọa độ dạng <span class="text-nowrap">21.028511, 105.804817</span> để bản đồ tự tìm.</div>
+              <div class="mb-rent-map mt-2">
+                <iframe
+                  id="mbRentMapFrame"
+                  title="Bản đồ địa điểm nhận xe"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  style="border:0;"
+                  allowfullscreen=""
+                  src="https://www.google.com/maps?q=H%C3%A0%20N%E1%BB%99i&output=embed"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="mbRentPageNote" class="form-label mb-1">Ghi chú</label>
+              <textarea id="mbRentPageNote" class="form-control" rows="3" placeholder="Yêu cầu thêm (tài xế, giờ nhận xe, hành lý...)"></textarea>
+            </div>
+
+            <div class="col-12">
+              <div id="mbRentPageMsg" class="d-none" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end gap-2">
+              <a class="btn btn-outline-secondary btn-sm" href="#discoverTabs">Chọn xe khác</a>
+              <button type="submit" class="btn btn-dark btn-sm">Gửi đăng ký</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mb-footer pt-5 pb-4" id="lien-he">
+    <div class="container-xxl">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="mb-footer__title">Liên hệ</div>
+          <ul class="list-unstyled mb-0">
+            <li><a class="mb-footer__link" href="#">Tư vấn &amp; hỗ trợ</a></li>
+            <li><a class="mb-footer__link" href="#dang-ky-thue-xe">Đăng ký thuê xe</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="mb-footer__title">Sản phẩm</div>
+          <ul class="list-unstyled mb-0">
+            <li><a class="mb-footer__link mb-footer-tab" href="#chon-xe" data-mb-tab="tab-mercedes">SUV</a></li>
+            <li><a class="mb-footer__link mb-footer-tab" href="#chon-xe" data-mb-tab="tab-amg">Sedan</a></li>
+            <li><a class="mb-footer__link mb-footer-tab" href="#chon-xe" data-mb-tab="tab-maybach">Bus</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-2">
+        <div class="col-12 col-lg-6">
+          <div class="mb-footer__title">Địa chỉ văn phòng</div>
+          <div class="ratio ratio-4x3">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3385.6574134384423!2d105.76503987482036!3d20.984884580653507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313453006c33b95b%3A0x4ba251649fa3e52f!2zSOG7jWMgVmnhu4duIEPDtG5nIE5naOG7hyBCxrB1IENow61uaCBWaeG7hW4gVGjDtG5nIC0gUFRJVA!5e1!3m2!1svi!2s!4v1776186811072!5m2!1svi!2s"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="mb-footer__title">Fanpage Facebook</div>
+          <div class="bg-white rounded-2 p-2">
+            <div class="fb-page" data-href="https://www.facebook.com/epicgames" data-tabs="timeline" data-width="" data-height="" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+              <blockquote cite="https://www.facebook.com/epicgames" class="fb-xfbml-parse-ignore">
+                <a href="https://www.facebook.com/epicgames">Epic Games</a>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary-subtle my-4">
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="small text-secondary">© Mercedes-Benz Việt Nam (demo layout bằng Bootstrap)</div>
+        <div class="d-flex gap-3 small">
+          <a class="mb-footer__link" href="#" aria-label="Facebook">Facebook</a>
+          <a class="mb-footer__link" href="#" aria-label="YouTube">YouTube</a>
+          <a class="mb-footer__link" href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mb-float-stack" aria-label="Liên hệ nhanh">
+    <a
+      class="mb-float-action"
+      href="https://zalo.me/g/1qwpdw7dpy6r4zubaije"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-bs-toggle="tooltip"
+      data-bs-placement="left"
+      title="Zalo"
+      aria-label="Mở Zalo"
+    >
+      <span class="mb-float-zalo" aria-hidden="true">Zalo</span>
+    </a>
+
+    <a
+      class="mb-float-action"
+      href="https://maps.app.goo.gl/qdWhMtUWjJFSXKkz6"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-bs-toggle="tooltip"
+      data-bs-placement="left"
+      title="Google Maps"
+      aria-label="Mở Google Maps"
+    >
+      <svg class="mb-float-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M12 11.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/>
+      </svg>
+    </a>
+
+    <a
+      class="mb-float-action"
+      href="https://m.me/khanh.toan.417613/?locale=vi_VN"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-bs-toggle="tooltip"
+      data-bs-placement="left"
+      title="Messenger"
+      aria-label="Mở Messenger"
+    >
+      <svg class="mb-float-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M12 3c-5 0-9 3.7-9 8.3 0 2.6 1.2 4.9 3.2 6.4V21l3.1-1.7c.8.2 1.7.3 2.7.3 5 0 9-3.7 9-8.3S17 3 12 3z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M8.2 13.5l3-3.2 2.4 2.1 2.2-2.3"/>
+      </svg>
+    </a>
+
+    <a
+      class="mb-float-action mb-float-phone"
+      href="tel:0123456789"
+      data-bs-toggle="tooltip"
+      data-bs-placement="left"
+      title="0123 456 789"
+      aria-label="Gọi 0123 456 789"
+    >
+      <svg class="mb-float-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M7.5 3.5h3l1.2 4.2-2 1.6c1.2 2.6 3.3 4.7 5.9 5.9l1.6-2 4.2 1.2v3c0 1-0.7 1.8-1.7 1.9-8.7.7-15.8-6.4-15.1-15.1C5.7 4.2 6.5 3.5 7.5 3.5z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const favs = new Set();
+      const menu = document.querySelector('.mb-favs-menu');
+      const brandsMenu = document.querySelector('.mb-brands-menu');
+      const searchForm = document.getElementById('mbSearchForm');
+      const searchName = document.getElementById('mbSearchName');
+      const searchType = document.getElementById('mbSearchType');
+      const searchSeats = document.getElementById('mbSearchSeats');
+      const searchMsg = document.getElementById('mbSearchMsg');
+      const searchClear = document.getElementById('mbSearchClear');
+      const searchDropdownEl = document.getElementById('mbSearchLink');
+
+      const rentPageForm = document.getElementById('mbRentPageForm');
+      const rentPageCar = document.getElementById('mbRentPageCar');
+      const rentPageName = document.getElementById('mbRentPageName');
+      const rentPagePhone = document.getElementById('mbRentPagePhone');
+      const rentPageDate = document.getElementById('mbRentPageDate');
+      const rentPageReturn = document.getElementById('mbRentPageReturn');
+      const rentPickup = document.getElementById('mbRentPickup');
+      const rentMapFrame = document.getElementById('mbRentMapFrame');
+      const rentPageNote = document.getElementById('mbRentPageNote');
+      const rentPageMsg = document.getElementById('mbRentPageMsg');
+
+      const rentDailyEl = document.getElementById('mbRentDaily');
+      const rentDaysEl = document.getElementById('mbRentDays');
+      const rentTotalEl = document.getElementById('mbRentTotal');
+
+      function parseVnd(text){
+        const digits = String(text || '').replace(/[^\d]/g, '');
+        return digits ? Number(digits) : 0;
+      }
+
+      function formatVnd(n){
+        const num = Number(n || 0);
+        if (!Number.isFinite(num) || num <= 0) return '—';
+        return num.toLocaleString('vi-VN') + 'đ';
+      }
+
+      function daysBetweenInclusive(startIso, endIso){
+        if (!startIso || !endIso) return 0;
+        const s = new Date(startIso + 'T00:00:00');
+        const e = new Date(endIso + 'T00:00:00');
+        if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return 0;
+        const ms = e.getTime() - s.getTime();
+        const d = Math.floor(ms / (24 * 60 * 60 * 1000));
+        return d >= 0 ? (d + 1) : 0;
+      }
+
+      const carDailyPrice = new Map();
+
+      (function renderCarOptions(){
+        if (!rentPageCar) return;
+        const cards = Array.from(document.querySelectorAll('.tab-content .card.mb-card'));
+        const cars = [];
+        for (const card of cards){
+          const title = card.querySelector('.card-title');
+          const priceEl = card.querySelector('.mb-card__price');
+          const name = title && title.textContent ? title.textContent.trim() : '';
+          const daily = parseVnd(priceEl && priceEl.textContent ? priceEl.textContent : '');
+          if (!name) continue;
+          carDailyPrice.set(name, daily);
+          cars.push(name);
+        }
+        cars.sort((a,b) => a.localeCompare(b, 'vi'));
+
+        // keep first placeholder option
+        rentPageCar.querySelectorAll('option:not(:first-child)').forEach((o) => o.remove());
+        for (const name of cars){
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          rentPageCar.appendChild(opt);
+        }
+      })();
+
+      function getBrandFromCarName(name){
+        const n = (name || '').trim();
+        if (!n) return '';
+        return n.split(/\s+/)[0]; // Mercedes-Benz, Lexus, Toyota, Volkswagen, Hyundai, KIA, Audi, BMW, Thaco...
+      }
+
+      function getCarNameFromButton(btn){
+        const card = btn.closest('.card');
+        const title = card && card.querySelector('.card-title');
+        return (title && title.textContent ? title.textContent.trim() : '') || 'Xe';
+      }
+
+      function normalizeSeats(text){
+        if (!text) return '';
+        const t = String(text).toLowerCase().replace(/chỗ/gi, '');
+        return t.replace(/\s+/g, '').replace(/\+/g, '+');
+      }
+
+      function getCardMeta(card){
+        const title = card.querySelector('.card-title');
+        const badge = card.querySelector('.mb-card__badge');
+        const pane = card.closest('.tab-pane');
+        const paneId = pane ? pane.id : '';
+        const type =
+          paneId === 'pane-mercedes' ? 'SUV' :
+          paneId === 'pane-amg' ? 'Sedan' :
+          paneId === 'pane-maybach' ? 'Bus' : '';
+
+        return {
+          name: (title && title.textContent ? title.textContent.trim() : ''),
+          seats: normalizeSeats(badge && badge.textContent ? badge.textContent : ''),
+          type,
+          paneId,
+        };
+      }
+
+      function setSearchMessage(kind, text){
+        if (!searchMsg) return;
+        searchMsg.className = 'mt-2 small ' + (kind === 'ok' ? 'mb-search-msg--ok' : kind === 'error' ? 'mb-search-msg--error' : '');
+        searchMsg.textContent = text || '';
+      }
+
+      function switchToPane(paneId){
+        const tabId =
+          paneId === 'pane-mercedes' ? 'tab-mercedes' :
+          paneId === 'pane-amg' ? 'tab-amg' :
+          paneId === 'pane-maybach' ? 'tab-maybach' : '';
+        if (!tabId) return;
+        const btn = document.getElementById(tabId);
+        if (!btn || !window.bootstrap) return;
+        const tab = window.bootstrap.Tab.getOrCreateInstance(btn);
+        tab.show();
+      }
+
+      function highlightAndScroll(card){
+        if (!card) return;
+        card.classList.remove('mb-card--hit');
+        // force reflow so re-adding class works
+        void card.offsetWidth;
+        card.classList.add('mb-card--hit');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.setTimeout(() => card.classList.remove('mb-card--hit'), 1800);
+      }
+
+      function renderFavs(){
+        if (!menu) return;
+        menu.innerHTML = '';
+
+        if (favs.size === 0){
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.className = 'dropdown-item-text text-secondary';
+          span.textContent = 'Chưa có xe yêu thích';
+          li.appendChild(span);
+          menu.appendChild(li);
+          return;
+        }
+
+        Array.from(favs).sort((a,b) => a.localeCompare(b, 'vi')).forEach((name) => {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.className = 'dropdown-item-text';
+          span.textContent = name;
+          li.appendChild(span);
+          menu.appendChild(li);
+        });
+      }
+
+      renderFavs();
+
+      // Auto-build brand list from all cards (no persistence; refresh resets)
+      (function renderBrands(){
+        if (!brandsMenu) return;
+        const cards = Array.from(document.querySelectorAll('.tab-content .card.mb-card'));
+        const brands = new Set();
+        for (const card of cards){
+          const title = card.querySelector('.card-title');
+          const name = (title && title.textContent ? title.textContent.trim() : '');
+          const brand = getBrandFromCarName(name);
+          if (brand) brands.add(brand);
+        }
+
+        brandsMenu.innerHTML = '';
+        const list = Array.from(brands).sort((a,b) => a.localeCompare(b, 'vi'));
+
+        if (list.length === 0){
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.className = 'dropdown-item-text text-secondary';
+          span.textContent = 'Chưa có thương hiệu';
+          li.appendChild(span);
+          brandsMenu.appendChild(li);
+          return;
+        }
+
+        list.forEach((b) => {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.className = 'dropdown-item-text';
+          span.textContent = b;
+          li.appendChild(span);
+          brandsMenu.appendChild(li);
+        });
+      })();
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('.mb-fav-btn');
+        if (!btn) return;
+
+        const pressed = btn.getAttribute('aria-pressed') === 'true';
+        const next = !pressed;
+        btn.setAttribute('aria-pressed', String(next));
+
+        const name = getCarNameFromButton(btn);
+        if (next) favs.add(name);
+        else favs.delete(name);
+        renderFavs();
+      });
+
+      if (searchClear){
+        searchClear.addEventListener('click', () => {
+          if (searchName) searchName.value = '';
+          if (searchType) searchType.value = '';
+          if (searchSeats) searchSeats.value = '';
+          setSearchMessage('', '');
+          searchName && searchName.focus();
+        });
+      }
+
+      if (searchForm){
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          setSearchMessage('', '');
+
+          const q = (searchName && searchName.value ? searchName.value.trim().toLowerCase() : '');
+          const type = (searchType && searchType.value ? searchType.value : '');
+          const seats = (searchSeats && searchSeats.value ? normalizeSeats(searchSeats.value) : '');
+
+          const cards = Array.from(document.querySelectorAll('.tab-content .card.mb-card'));
+          const match = cards.find((card) => {
+            const m = getCardMeta(card);
+            if (q && !m.name.toLowerCase().includes(q)) return false;
+            if (type && m.type !== type) return false;
+            if (seats && normalizeSeats(m.seats) !== seats) return false;
+            return true;
+          });
+
+          if (!match){
+            setSearchMessage('error', 'Không có xe phù hợp');
+            return;
+          }
+
+          const meta = getCardMeta(match);
+          switchToPane(meta.paneId);
+
+          // wait for tab content to become visible
+          window.setTimeout(() => {
+            highlightAndScroll(match);
+          }, 120);
+
+          setSearchMessage('ok', `Đã tìm thấy: ${meta.name}`);
+
+          // close dropdown if open
+          if (searchDropdownEl && window.bootstrap){
+            const dd = window.bootstrap.Dropdown.getOrCreateInstance(searchDropdownEl);
+            dd.hide();
+          }
+        });
+      }
+
+      function setRentPageMessage(kind, text){
+        if (!rentPageMsg) return;
+        const t = text || '';
+        if (!kind || !t){
+          rentPageMsg.className = 'd-none';
+          rentPageMsg.textContent = '';
+          return;
+        }
+        rentPageMsg.className = 'alert ' + (kind === 'ok' ? 'alert-success' : 'alert-danger') + ' py-2 mb-0';
+        rentPageMsg.textContent = t;
+      }
+
+      function updateRentPrice(){
+        const car = rentPageCar && rentPageCar.value ? rentPageCar.value : '';
+        const daily = car ? (carDailyPrice.get(car) || 0) : 0;
+        const days = daysBetweenInclusive(rentPageDate && rentPageDate.value ? rentPageDate.value : '', rentPageReturn && rentPageReturn.value ? rentPageReturn.value : '');
+        const total = daily && days ? daily * days : 0;
+
+        if (rentDailyEl) rentDailyEl.textContent = daily ? formatVnd(daily) + '/ngày' : '—';
+        if (rentDaysEl) rentDaysEl.textContent = days ? String(days) : '—';
+        if (rentTotalEl) rentTotalEl.textContent = total ? formatVnd(total) : '—';
+      }
+
+      function updatePickupMap(){
+        if (!rentMapFrame) return;
+        const raw = rentPickup && rentPickup.value ? rentPickup.value.trim() : '';
+        const coord = raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+        const q = coord ? `${coord[1]},${coord[2]}` : raw;
+        const qEnc = q ? encodeURIComponent(q) : encodeURIComponent('Hà Nội');
+        rentMapFrame.src = `https://www.google.com/maps?q=${qEnc}&output=embed`;
+      }
+
+      function debounce(fn, wait){
+        let t = null;
+        return (...args) => {
+          if (t) window.clearTimeout(t);
+          t = window.setTimeout(() => fn(...args), wait);
+        };
+      }
+
+      const updatePickupMapDebounced = debounce(updatePickupMap, 250);
+
+      // Open rent registration page from any "Đăng ký thuê xe" button
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a.btn');
+        if (!a) return;
+        const text = (a.textContent || '').trim();
+        if (text !== 'Đăng ký thuê xe') return;
+        e.preventDefault();
+
+        const card = a.closest('.card');
+        const title = card && card.querySelector('.card-title');
+        const carName = (title && title.textContent ? title.textContent.trim() : '');
+
+        // Fill page form
+        if (rentPageCar) rentPageCar.value = carName || '';
+        if (rentPageName) rentPageName.value = '';
+        if (rentPagePhone) rentPagePhone.value = '';
+        if (rentPageDate) rentPageDate.value = '';
+        if (rentPageReturn) rentPageReturn.value = '';
+        if (rentPickup) rentPickup.value = '';
+        if (rentPageNote) rentPageNote.value = '';
+        setRentPageMessage('', '');
+        updateRentPrice();
+        updatePickupMap();
+
+        // Navigate + focus
+        const target = document.getElementById('dang-ky-thue-xe');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.location.hash = 'dang-ky-thue-xe';
+        window.setTimeout(() => rentPageName && rentPageName.focus(), 200);
+      });
+
+      if (rentPageCar) rentPageCar.addEventListener('change', updateRentPrice);
+      if (rentPageDate) rentPageDate.addEventListener('change', updateRentPrice);
+      if (rentPageReturn) rentPageReturn.addEventListener('change', updateRentPrice);
+      if (rentPickup) rentPickup.addEventListener('input', updatePickupMapDebounced);
+      if (rentPickup) rentPickup.addEventListener('change', updatePickupMap);
+
+      if (rentPageForm){
+        rentPageForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          setRentPageMessage('', '');
+
+          const name = (rentPageName && rentPageName.value ? rentPageName.value.trim() : '');
+          const phone = (rentPagePhone && rentPagePhone.value ? rentPagePhone.value.trim() : '');
+          const car = rentPageCar && rentPageCar.value ? rentPageCar.value : '';
+          const start = rentPageDate && rentPageDate.value ? rentPageDate.value : '';
+          const end = rentPageReturn && rentPageReturn.value ? rentPageReturn.value : '';
+          const days = daysBetweenInclusive(start, end);
+          const pickup = rentPickup && rentPickup.value ? rentPickup.value.trim() : '';
+
+          if (!car || !name || !phone || !start || !end || !pickup || !days || days < 1){
+            setRentPageMessage('error', 'Vui lòng nhập đầy đủ thông tin bắt buộc.');
+            return;
+          }
+
+          updateRentPrice();
+          setRentPageMessage('ok', 'Đã gửi đăng ký. Nhân viên sẽ liên hệ bạn sớm.');
+
+        });
+      }
+
+
+      // Bootstrap tooltips
+      if (window.bootstrap){
+        const tooltipEls = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipEls.forEach((el) => window.bootstrap.Tooltip.getOrCreateInstance(el));
+      }
+
+      // Footer product links: jump to section + switch tab
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a.mb-footer-tab');
+        if (!a) return;
+        e.preventDefault();
+
+        const tabId = a.getAttribute('data-mb-tab') || '';
+        const target = document.getElementById('chon-xe');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.location.hash = 'chon-xe';
+
+        if (!tabId || !window.bootstrap) return;
+        const btn = document.getElementById(tabId);
+        if (!btn) return;
+        const tab = window.bootstrap.Tab.getOrCreateInstance(btn);
+        tab.show();
+
+      });
+    })();
+  </script>
+</body>
+</html>
